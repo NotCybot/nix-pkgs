@@ -70,6 +70,11 @@
       url = "github:profiidev/hibernation/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    proton = {
+      url = "github:profiidev/proton/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
