@@ -31,9 +31,9 @@ Pakete aus Flake-Inputs über deren `overlays.default` einbinden, nicht über `i
 ## Usage
 
 ```nix
-inputs.custom-nixpkgs.url = "github:NotCybot/nix-pkgs";
+inputs.nix-pkgs.url = "github:NotCybot/nix-pkgs";
 
-nixpkgs.overlays = [ inputs.custom-nixpkgs.overlays.default ];
+nixpkgs.overlays = [ inputs.nix-pkgs.overlays.default ];
 ```
 
 Add the cache as substituter with its public key. What CI builds: see `packages.nix`.
