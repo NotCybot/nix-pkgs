@@ -24,6 +24,18 @@ jobs:
 
       - run: nix flake update
 
+      - name: Update pinned packages
+        run: |
+          nu() {
+            nix run nixpkgs#nix-update -- --flake "$@" || true
+            nix flake archive .
+            nix run nixpkgs#nix-update -- --flake "$1" --version=skip || echo "::warning::nix-update $* failed"
+          }
+          nu hypr-kdeconnect-fix --version=branch
+          v=$(curl -sf https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages \
+                | sed -n 's/^Version: //p' | sort -V | tail -1)
+          nu claude-desktop --version "$v"
+
       - name: Create PR
         id: pr
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
@@ -32,7 +44,7 @@ jobs:
           branch: chore/update-flake-lock
           commit-message: "chore(deps): update flake lock"
           title: "chore(deps): update flake lock"
-          body: Weekly `nix flake update`, merges when the build is green.
+          body: Weekly `nix flake update` plus pinned packages (`nix-update`), merges when the build is green.
           sign-commits: true
 
       - name: Enable auto-merge
