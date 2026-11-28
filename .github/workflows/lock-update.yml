@@ -34,6 +34,7 @@ jobs:
           }
           nu hypr-kdeconnect-fix --version=branch
           nu sidra
+          nu pipewire-recorder
           v=$(curl -sf https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages \
                 | sed -n 's/^Version: //p' | sort -V | tail -1)
           nu claude-desktop --version "$v"
