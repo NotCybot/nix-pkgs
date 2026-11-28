@@ -16,6 +16,8 @@ Custom packages and overlay, built by CI and pushed to a Hibernation cache over 
 
 Neues Paket: Datei in `packages/` (oder Eintrag in einem Overlay) anlegen, fertig — auf x86_64-linux baut die CI es automatisch. Für andere Systeme den Namen unter `extra` eintragen.
 
+Pakete aus Flake-Inputs über deren `overlays.default` einbinden, nicht über `inputs.<x>.packages.${system}`: jedes `packages` bringt eine eigene nixpkgs-Instanz mit, die bei jeder Eval im nix-config mitgerechnet wird.
+
 ## Secrets
 
 | Secret | Value |

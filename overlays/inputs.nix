@@ -19,7 +19,7 @@ let
   ];
 
   # upstream pins gcc15Stdenv; build with the default stdenv so its libstdc++ matches soulver
-  vicinaeDefaultStdenv = inputs.vicinae.packages.${system}.default.override {
+  vicinaeDefaultStdenv = final.vicinae.override {
     gcc15Stdenv = final.stdenv;
   };
   soulver = inputs.soulver-cpp.packages.${system}.default;
@@ -27,11 +27,23 @@ in
 prev.lib.genAttrs' vicinaeExtensions (
   ext: prev.lib.nameValuePair "vicinae-${ext}" inputs.vicinae-extensions.packages.${system}.${ext}
 )
+// inputs.hibernation.overlays.default final prev
+// inputs.corona.overlays.default final prev
+// inputs.proton.overlays.default final prev
+// prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+  # built against our pkgs instead of lanzaboote's own nixpkgs instance
+  inherit
+    ((import inputs.lanzaboote {
+      inherit system;
+      pkgs = prev;
+      inherit (inputs.lanzaboote.inputs) rust-overlay;
+      crane = inputs.lanzaboote.inputs.crane.mkLib prev;
+    }).packages)
+    lzbt
+    ;
+}
 // {
   inherit (inputs.hyprland.packages.${system}) hyprland xdg-desktop-portal-hyprland;
-  inherit (inputs.lanzaboote.packages.${system}) lzbt;
-  hibernation = inputs.hibernation.packages.${system}.default;
-  corona = inputs.corona.packages.${system}.default;
 
   # VS Code 1.13x dropped history.recentlyOpenedPathsList, fall back to the storage.json menu cache
   vicinae-vscode-recents =
