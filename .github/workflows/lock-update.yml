@@ -33,6 +33,7 @@ jobs:
             nix run nixpkgs#nix-update -- --flake "$1" --version=skip || echo "::warning::nix-update $* failed"
           }
           nu hypr-kdeconnect-fix --version=branch
+          nu sidra
           v=$(curl -sf https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages \
                 | sed -n 's/^Version: //p' | sort -V | tail -1)
           nu claude-desktop --version "$v"
