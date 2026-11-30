@@ -29,7 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
-  nativeCheckInputs = [ flac ];
+  nativeCheckInputs = [
+    flac
+    curl
+  ];
 
   postFixup = ''
     wrapProgram $out/bin/pipewire-recorder --prefix PATH : ${
