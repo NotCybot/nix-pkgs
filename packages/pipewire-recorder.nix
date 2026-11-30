@@ -7,6 +7,7 @@
   pipewire,
   wireplumber,
   flac,
+  ffmpeg-headless,
   curl,
 }:
 
@@ -29,7 +30,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
-  nativeCheckInputs = [ flac ];
+  nativeCheckInputs = [
+    flac
+    ffmpeg-headless
+    curl
+  ];
 
   postFixup = ''
     wrapProgram $out/bin/pipewire-recorder --prefix PATH : ${
@@ -37,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         pipewire
         wireplumber
         flac
+        ffmpeg-headless
         curl
       ]
     }
