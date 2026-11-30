@@ -66,6 +66,16 @@
       };
     };
 
+    determinate-nix = {
+      url = "github:DeterminateSystems/nix-src";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        nixpkgs-23-11.follows = "nixpkgs";
+        nixpkgs-regression.follows = "nixpkgs";
+        git-hooks-nix.follows = "git-hooks";
+      };
+    };
+
     hibernation = {
       url = "github:profiidev/hibernation/latest";
       inputs.nixpkgs.follows = "nixpkgs";
