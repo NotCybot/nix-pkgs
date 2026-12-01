@@ -85,6 +85,11 @@
       url = "github:profiidev/proton/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    openxlr = {
+      url = "github:emaspa/openxlr";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -123,6 +128,7 @@
         vicinae
         corona
         lanzaboote
+        openxlr
         ;
     };
 }

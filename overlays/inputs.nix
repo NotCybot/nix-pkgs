@@ -41,6 +41,11 @@ prev.lib.genAttrs' vicinaeExtensions (
     }).packages)
     lzbt
     ;
+
+  # upstream derivation, built against our pkgs instead of its own nixpkgs instance
+  openxlr = final.callPackage "${inputs.openxlr}/packaging/nix/package.nix" {
+    sourceCommit = inputs.openxlr.rev or null;
+  };
 }
 // {
   inherit (inputs.hyprland.packages.${system}) hyprland xdg-desktop-portal-hyprland;
