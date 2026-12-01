@@ -45,6 +45,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace src-tauri/src/plugins/mod.rs --replace-fail \
       'fs::set_permissions(path.join(&code_path), fs::Permissions::from_mode(0o755))?;' \
       'let _ = fs::set_permissions(path.join(&code_path), fs::Permissions::from_mode(0o755));'
+    # and their icons resolve into the store, outside the config dir the webserver allows
+    substituteInPlace src-tauri/src/plugins/webserver.rs --replace-fail \
+      '.is_ok_and(|p| p.starts_with(&prefix))' \
+      '.is_ok_and(|p| p.starts_with(&prefix) || p.starts_with("${builtins.storeDir}"))'
   '';
 
   npmDeps = fetchNpmDeps {
