@@ -45,6 +45,13 @@ prev.lib.genAttrs' vicinaeExtensions (
   # upstream derivation, built against our pkgs instead of its own nixpkgs instance
   openxlr = final.callPackage "${inputs.openxlr}/packaging/nix/package.nix" {
     sourceCommit = inputs.openxlr.rev or null;
+    # upstream still uses the deprecated names, these evaluate to the same derivations
+    pkgsCross = final.pkgsCross // {
+      mingwW64 = final.pkgsCross.mingw-msvcrt-x86_64;
+    };
+    xorg = final.xorg // {
+      inherit (final) xprop;
+    };
   };
 }
 // {
