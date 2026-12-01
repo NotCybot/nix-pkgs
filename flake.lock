@@ -672,6 +672,26 @@
         "type": "github"
       }
     },
+    "openxlr": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795975825,
+        "narHash": "sha256-jIgl2LhFzSVTUUlLrLa240Sjj+PfVHKQg4zdTV7m89E=",
+        "owner": "emaspa",
+        "repo": "openxlr",
+        "rev": "414e94778beef9d81a4a9354591f4415a4d890eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emaspa",
+        "repo": "openxlr",
+        "type": "github"
+      }
+    },
     "proton": {
       "inputs": {
         "flake-utils": "flake-utils_3",
@@ -704,6 +724,7 @@
         "hyprland": "hyprland",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs",
+        "openxlr": "openxlr",
         "proton": "proton",
         "rust-overlay": "rust-overlay_2",
         "soulver-cpp": "soulver-cpp",
