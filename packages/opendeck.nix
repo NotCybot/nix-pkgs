@@ -15,11 +15,11 @@
   libayatana-appindicator,
   libgit2,
   libsoup_3,
+  libxcb,
   libxkbcommon,
   openssl,
   udev,
   webkitgtk_4_1,
-  xorg,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -105,7 +105,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [
       libxkbcommon
-      xorg.libxcb
+      libxcb
     ];
 
     # layout of upstream build.ts
