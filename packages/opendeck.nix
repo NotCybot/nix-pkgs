@@ -41,6 +41,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # build.rs builds bundled plugins with deno, starterpack below replaces that
     mkdir no-plugins
     substituteInPlace src-tauri/build.rs --replace-fail 'fs::read_dir("../plugins")?' 'fs::read_dir("../no-plugins")?'
+    # plugins linked from the read-only store are already executable
+    substituteInPlace src-tauri/src/plugins/mod.rs --replace-fail \
+      'fs::set_permissions(path.join(&code_path), fs::Permissions::from_mode(0o755))?;' \
+      'let _ = fs::set_permissions(path.join(&code_path), fs::Permissions::from_mode(0o755));'
+    # and their icons resolve into the store, outside the config dir the webserver allows
+    substituteInPlace src-tauri/src/plugins/webserver.rs --replace-fail \
+      '.is_ok_and(|p| p.starts_with(&prefix))' \
+      '.is_ok_and(|p| p.starts_with(&prefix) || p.starts_with("${builtins.storeDir}"))'
   '';
 
   npmDeps = fetchNpmDeps {

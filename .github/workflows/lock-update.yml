@@ -41,6 +41,8 @@ jobs:
           ./scripts/opendeck-lock.sh || echo "::warning::opendeck-lock.sh failed"
           nu opendeck --version=skip
           nu opendeck.starterpack --version=skip
+          nu opendeck-mpris --version=branch
+          nu opendeck-system --version=branch
           v=$(curl -sf https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages \
                 | sed -n 's/^Version: //p' | sort -V | tail -1)
           nu claude-desktop --version "$v"
