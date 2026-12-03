@@ -1,7 +1,6 @@
 _: final: prev:
 
 let
-  # meitner: RTX 30xx, nvidia-smi --query-gpu=name,compute_cap --format=csv
   cuda = import final.path {
     inherit (final.stdenv.hostPlatform) system;
     config = final.config // {
@@ -9,7 +8,6 @@ let
       rocmSupport = false;
       cudaForwardCompat = false;
       cudaCapabilities = [
-        "8.6"
         "12.0"
       ];
     };
@@ -18,7 +16,6 @@ in
 {
   ollama-cuda = prev.ollama-cuda.override {
     cudaArches = [
-      "sm_86"
       "sm_120"
     ];
   };
