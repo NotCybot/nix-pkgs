@@ -49,11 +49,11 @@
 # lock-update.yml bumps version and hash via nix-update.
 let
   pname = "sidra";
-  version = "1.3.2";
+  version = "1.3.3";
 
   src = fetchurl {
     url = "https://github.com/wimpysworld/sidra/releases/download/${version}/Sidra-${version}-linux-amd64.deb";
-    hash = "sha256-gbHkqdBVfc1TqtnaZZ2/GPo/bC92dw8qygRjXf+CUmc=";
+    hash = "sha256-YDRzMhxnDrljzNqBuFzhM7s+X5QdzopCw9Ox/XfV0Ic=";
   };
 
   # Unpack the deb without patching it. The CastLabs Electron binary is
