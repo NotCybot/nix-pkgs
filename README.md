@@ -38,4 +38,4 @@ nixpkgs.overlays = [ inputs.nix-pkgs.overlays.default ];
 
 Add the cache as substituter with its public key. What CI builds: see `packages.nix`.
 
-Cache hits need the same nixpkgs commit as this repo's `flake.lock`: `flake.lock` is updated by a PR every Monday (`lock-update.yml`), update the consuming flake after it is merged.
+Cache hits need the same nixpkgs commit as this repo's `flake.lock`: `flake.lock` is updated by a PR every evening (`lock-update.yml`), update the consuming flake after it is merged.
