@@ -30,9 +30,6 @@ let
       name = "search-mdn-src";
       src = src "search-mdn" "sha256-FNRbJuyBqM+k6SNkEzdMz9vfNsNgiq1kdKRlzPDSMsg=";
       patches = [ ../patches/search-mdn.patch ];
-      outputHashMode = "recursive";
-      outputHashAlgo = "sha256";
-      outputHash = "sha256-aTtVzjAQ78k8fR6xc1i6jxXY35ZtMfTStnKj/Heh6/k=";
     };
   };
 in
