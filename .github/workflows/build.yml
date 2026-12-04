@@ -43,29 +43,28 @@ jobs:
           HIBERNATION_TOKEN: ${{ secrets.HIBERNATION_TOKEN }}
         run: |
           set -euo pipefail
-          cached() {
-            local hash
-            hash=$(basename "$1" | cut -d- -f1)
-            curl -sf -o /dev/null "https://cache.nixos.org/$hash.narinfo" \
-              || curl -sf -o /dev/null "https://nix-community.cachix.org/$hash.narinfo" \
-              || curl -sf -o /dev/null -u "x:$HIBERNATION_TOKEN" "$CACHE_URL/api/nix/$CACHE_NAME/$hash.narinfo"
+          check() {
+            local system=$1 pkg=$2 hash
+            shift 2
+            for out; do
+              hash=$(basename "$out" | cut -d- -f1)
+              curl -sf -o /dev/null "https://cache.nixos.org/$hash.narinfo" \
+                || curl -sf -o /dev/null "https://nix-community.cachix.org/$hash.narinfo" \
+                || curl -sf -o /dev/null -u "x:$HIBERNATION_TOKEN" "$CACHE_URL/api/nix/$CACHE_NAME/$hash.narinfo" \
+                || { printf 'build\t%s\t%s\n' "$system" "$pkg"; return; }
+            done
+            printf 'cached\t%s\t%s\n' "$system" "$pkg"
           }
+          export -f check
 
           # { system = { package = [ outPath ... ]; }; }
           nix eval --json .#packages --apply 'builtins.mapAttrs (_: builtins.mapAttrs (_: p: map (o: p.${o}.outPath) (p.outputs or [ "out" ])))' > outs.json
 
-          jobs="[]"
-          while IFS=$'\t' read -r system pkg outs; do
-            missing=0
-            for out in $outs; do cached "$out" || { missing=1; break; }; done
-            if [ "$missing" = 1 ]; then
-              echo "build $system.$pkg"
-              jobs=$(jq -c --arg s "$system" --arg p "$pkg" '. + [{system: $s, package: $p}]' <<<"$jobs")
-            else
-              echo "cached $system.$pkg"
-            fi
-          done < <(jq -r 'to_entries[] | .key as $s | .value | to_entries[] | [$s, .key, (.value | join(" "))] | @tsv' outs.json)
+          jq -r 'to_entries[] | .key as $s | .value | to_entries[] | [$s, .key] + .value | join(" ")' outs.json \
+            | xargs -P 16 -L 1 bash -c 'check "$@"' _ | sort -k2 > results.tsv
+          cat results.tsv
 
+          jobs=$(awk -F'\t' '$1 == "build"' results.tsv | jq -Rnc '[inputs | split("\t") | {system: .[1], package: .[2]}]')
           echo "matrix=$jobs" >> "$GITHUB_OUTPUT"
 
   build:
@@ -112,11 +111,6 @@ jobs:
           host=${CACHE_URL#*://}
           printf 'machine %s\nlogin x\npassword %s\n' "${host%%/*}" "$TOKEN" | sudo tee /etc/nix/netrc >/dev/null
           sudo chmod 600 /etc/nix/netrc
-      - uses: profiidev/hibernation@9cec325f2f8d8a4518df896ebee4563287d276f7 # v0
-        with:
-          url: ${{ env.CACHE_URL }}/
-          token: ${{ secrets.HIBERNATION_TOKEN }}
-          signing-key: ${{ secrets.HIBERNATION_SIGNING_KEY }}
 
       - name: Build
         id: build
@@ -129,6 +123,14 @@ jobs:
             nix build "$attr.src" --no-link --print-out-paths 2>/dev/null || true
             echo EOF
           } >> "$GITHUB_OUTPUT"
+
+      - uses: profiidev/hibernation@9cec325f2f8d8a4518df896ebee4563287d276f7 # v0
+        with:
+          # renovate: datasource=github-releases depName=profiidev/hibernation
+          version: v0.4.8
+          url: ${{ env.CACHE_URL }}/
+          token: ${{ secrets.HIBERNATION_TOKEN }}
+          signing-key: ${{ secrets.HIBERNATION_SIGNING_KEY }}
 
       - name: Push
         env:
