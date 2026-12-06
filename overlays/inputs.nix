@@ -38,7 +38,8 @@ prev.lib.genAttrs' vicinaeExtensions (
       pkgs = prev;
       inherit (inputs.lanzaboote.inputs) rust-overlay;
       crane = inputs.lanzaboote.inputs.crane.mkLib prev;
-    }).packages)
+    }).packages
+    )
     lzbt
     ;
 
