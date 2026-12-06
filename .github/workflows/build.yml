@@ -26,13 +26,13 @@ jobs:
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
 
       # the cache is only reachable through the tailnet (subnet route + split DNS)
-      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
@@ -85,17 +85,17 @@ jobs:
       contents: read
       id-token: write # Tailscale workload identity
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # dependencies we built before (e.g. openusd for blender-cuda) come from our cache instead of rebuilding
       # nix-community has the unfree CUDA redists (nvcc, cublas, ...), prepare already counts it as a cache
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
         with:
           extra_nix_config: |
             extra-substituters = ${{ env.CACHE_URL }}/api/nix/${{ env.CACHE_NAME }} https://nix-community.cachix.org
             extra-trusted-public-keys = hibernation-main-1:55dN5jsloavB+taHqzrK5QFR/RwkTRic1CixUxfpbdU= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
-      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
@@ -136,7 +136,7 @@ jobs:
             echo EOF
           } >> "$GITHUB_OUTPUT"
 
-      - uses: profiidev/hibernation@9cec325f2f8d8a4518df896ebee4563287d276f7 # v0
+      - uses: profiidev/hibernation@9cec325f2f8d8a4518df896ebee4563287d276f7 # v0.4.4
         with:
           # renovate: datasource=github-releases depName=profiidev/hibernation
           version: v0.4.8
