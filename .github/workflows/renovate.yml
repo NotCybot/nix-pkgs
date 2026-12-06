@@ -1,12 +1,12 @@
 name: Renovate
 
-# when renovate opens PRs is decided by the schedule in NotCybot/renovate-config, the cron only makes sure it runs
+# weekly run; what may open on that run is decided by the schedule in NotCybot/renovate-config (weekends)
 on:
   workflow_dispatch:
   push:
     branches: [main]
   schedule:
-    - cron: "17 17 * * *"
+    - cron: "17 17 * * 6" # saturday evening
   issues:
     types: [edited]
   pull_request:
@@ -16,7 +16,7 @@ permissions: {}
 
 jobs:
   renovate:
-    uses: NotCybot/renovate-config/.github/workflows/renovate-reusable.yml@e3f76a3a433ff384f47bd110be902a34486a132b # main
+    uses: NotCybot/renovate-config/.github/workflows/renovate-reusable.yml@d53447904869eb23f0d23468fefae6e2fe072d0f # main
     secrets:
       RENOVATE_APP_CLIENT_ID: ${{ secrets.RENOVATE_APP_CLIENT_ID }}
       RENOVATE_APP_PRIVATE_KEY: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
