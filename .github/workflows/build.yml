@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
 
       # the cache is only reachable through the tailnet (subnet route + split DNS)
       - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
@@ -90,7 +90,7 @@ jobs:
           persist-credentials: false
       # dependencies we built before (e.g. openusd for blender-cuda) come from our cache instead of rebuilding
       # nix-community has the unfree CUDA redists (nvcc, cublas, ...), prepare already counts it as a cache
-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
         with:
           extra_nix_config: |
             extra-substituters = ${{ env.CACHE_URL }}/api/nix/${{ env.CACHE_NAME }} https://nix-community.cachix.org
