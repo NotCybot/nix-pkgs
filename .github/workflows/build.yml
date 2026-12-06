@@ -6,9 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  id-token: write # Tailscale workload identity
+permissions: {}
 
 concurrency:
   group: build-${{ github.ref }}
@@ -22,10 +20,15 @@ jobs:
   prepare:
     name: Find uncached packages
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Tailscale workload identity
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
 
       # the cache is only reachable through the tailnet (subnet route + split DNS)
@@ -58,6 +61,7 @@ jobs:
           export -f check
 
           # { system = { package = [ outPath ... ]; }; }
+          # shellcheck disable=SC2016 # ${o} is nix interpolation
           nix eval --json .#packages --apply 'builtins.mapAttrs (_: builtins.mapAttrs (_: p: map (o: p.${o}.outPath) (p.outputs or [ "out" ])))' > outs.json
 
           jq -r 'to_entries[] | .key as $s | .value | to_entries[] | [$s, .key] + .value | join(" ")' outs.json \
@@ -77,8 +81,13 @@ jobs:
         include: ${{ fromJson(needs.prepare.outputs.matrix) }}
     runs-on: ${{ matrix.system == 'aarch64-darwin' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 360
+    permissions:
+      contents: read
+      id-token: write # Tailscale workload identity
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       # dependencies we built before (e.g. openusd for blender-cuda) come from our cache instead of rebuilding
       # nix-community has the unfree CUDA redists (nvcc, cublas, ...), prepare already counts it as a cache
       - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
@@ -114,8 +123,11 @@ jobs:
 
       - name: Build
         id: build
+        env:
+          SYSTEM: ${{ matrix.system }}
+          PACKAGE: ${{ matrix.package }}
         run: |
-          attr='.#packages.${{ matrix.system }}."${{ matrix.package }}"' # quoted, names can contain dots
+          attr=".#packages.$SYSTEM.\"$PACKAGE\"" # quoted, names can contain dots
           {
             echo 'paths<<EOF'
             nix build "$attr^*" -L --no-link --print-out-paths
@@ -143,7 +155,11 @@ jobs:
     needs: [prepare, build]
     if: always()
     runs-on: ubuntu-latest
+    permissions: {}
     steps:
-      - run: |
-          [ "${{ needs.prepare.result }}" = success ] || exit 1
-          case "${{ needs.build.result }}" in success | skipped) ;; *) exit 1 ;; esac
+      - env:
+          PREPARE: ${{ needs.prepare.result }}
+          BUILD: ${{ needs.build.result }}
+        run: |
+          [ "$PREPARE" = success ] || exit 1
+          case "$BUILD" in success | skipped) ;; *) exit 1 ;; esac
