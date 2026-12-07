@@ -335,11 +335,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1796417538,
-        "narHash": "sha256-YL8LZ5XmlcQRuaw4NlH6L5tKtBqumfw12qTyBjMJWaY=",
+        "lastModified": 1796603633,
+        "narHash": "sha256-uaT4oSGhhjSrwn+qFysbZFSKRNosQuARehDH5rO93bw=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "a6a518a1a789a7e6fcc6fecaa76bb57420f7f329",
+        "rev": "06566cc08020e22ada2c1e9759afc8488d5ea24e",
         "type": "github"
       },
       "original": {
@@ -679,11 +679,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796163952,
-        "narHash": "sha256-3xvlEa4Z2+feGg+Nok/vX859JykeJwPdUWtd7qs97Ec=",
+        "lastModified": 1796552916,
+        "narHash": "sha256-8JOE0BLZKihbfxruK5sqK55sE5UizVrPyzCvlMOg3JY=",
         "owner": "emaspa",
         "repo": "openxlr",
-        "rev": "7f2f512b312851a044bd08b6da607b4c218a64bf",
+        "rev": "3aa7a7502fdf376264ddd2c34745da66659067f4",
         "type": "github"
       },
       "original": {
@@ -761,11 +761,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796466421,
-        "narHash": "sha256-INKS/ZtvjXLYYer6IiYuZWTOlThOO5mYU5YprZkA4jc=",
+        "lastModified": 1796551691,
+        "narHash": "sha256-6bXEjVZ9ZLtXiCQEyTBYIllCpCq3DokJT1bHLCYoWbw=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "3c1261f35bbe790053bfd44c4878ff968f70842e",
+        "rev": "3634862b2b099c01fad1fad1be7896458f22a279",
         "type": "github"
       },
       "original": {
