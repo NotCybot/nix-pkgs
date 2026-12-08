@@ -14,16 +14,16 @@
 # Upstream nix/package.nix builds from `./..`; this fetches the release instead.
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pipewire-recorder";
-  version = "0.2.2";
+  version = "0.2.3";
 
   src = fetchFromGitHub {
     owner = "jojowaldi";
     repo = "pipewire-recorder";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-D2STjejPuLtrE2hk2thRKu79N4X61k9hpwT4FPsPZFY=";
+    hash = "sha256-Zx5mZEU0ovB33r4ZNWYVJ/G5+EkZKxQBfk6A2JIDRuA=";
   };
 
-  cargoHash = "sha256-4KY7tfB8Wk/y1JEQXHeC2u1jZ9GZUgkGPmuUpTxmKFE=";
+  cargoHash = "sha256-r7+evEfBEiFAgnmlMQbY2wkePtknwkR7v/PIkD8ukow=";
 
   nativeBuildInputs = [
     makeWrapper
