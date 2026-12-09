@@ -57,6 +57,7 @@ prev.lib.genAttrs' vicinaeExtensions (
 }
 // {
   inherit (inputs.hyprland.packages.${system}) hyprland xdg-desktop-portal-hyprland;
+  hermes-agent = inputs.hermes-agent.packages.${system}.default;
 
   # VS Code 1.13x dropped history.recentlyOpenedPathsList, fall back to the storage.json menu cache
   vicinae-vscode-recents =
