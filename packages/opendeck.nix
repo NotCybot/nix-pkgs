@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       moreutils
     ];
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-    hash = "sha256-5NBTcEEE38XN0kk4G1FekeNqaXgNIxpQyKe3/JxiwSM=";
+    hash = "sha256-W/bFKhLdDLWFQql5Bd93xlEgKEONUiYWnkMxwxIoGuA=";
   };
 
   cargoRoot = "src-tauri";
