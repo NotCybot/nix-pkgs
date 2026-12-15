@@ -1,8 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
+    "config:best-practices",
     "github>NotCybot/renovate-config",
-    "customManagers:githubActionsVersions"
+    "customManagers:githubActionsVersions",
+    "group:allDigest"
+  ],
+  "schedule": ["* 0 1 * *"],
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "groupName": "all major dependencies",
+      "groupSlug": "all-major"
+    }
   ],
   "nix": {
     "enabled": false
