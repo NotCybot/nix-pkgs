@@ -1,6 +1,6 @@
 name: Renovate
 
-# weekly run dispatched by gluon; what may open on that run is decided by the schedule in NotCybot/renovate-config (weekends)
+# daily run dispatched by gluon; what may open on that run is decided by the schedules in NotCybot/renovate-config
 on:
   workflow_dispatch:
   push:
