@@ -1,6 +1,6 @@
 name: Lock Update
 
-# daily run dispatched by gluon (21:24 UTC)
+# daily run dispatched by gluon
 on:
   workflow_dispatch:
 
@@ -10,7 +10,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write # OIDC token for gluon
+      id-token: write
     steps:
       # app token instead of GITHUB_TOKEN, otherwise the PR does not trigger the build
       - name: Get app token
