@@ -2,7 +2,8 @@
 final: prev:
 
 let
-  detsys = inputs.determinate-nix.overlays.internal final prev;
+  # nix-src pins boost189 (1.91 breaks boost.url), unstable nixpkgs removed it
+  detsys = inputs.determinate-nix.overlays.internal (final // { boost189 = final.boost190; }) prev;
 in
 {
   determinate-nix =
