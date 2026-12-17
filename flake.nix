@@ -90,6 +90,9 @@
       url = "github:emaspa/openxlr";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # own nixpkgs pin: upstream patches patchelf against it
+    hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
   outputs =
