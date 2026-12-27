@@ -11,10 +11,11 @@ in
       _: _: {
         # unstable's meson hook builds in ./build, which collides with src/libstore/build/
         mesonComponentOverrides = _: _: { mesonBuildDir = "_build"; };
-        # nix-src pins wasmtime; on unstable nixpkgs zstd-sys probes pkg-config
+        # cargo >= 1.100 puts build script output in build/<pkg>/<hash>/out
         wasmtime = detsys.nixDependencies2.wasmtime.overrideAttrs (o: {
-          nativeBuildInputs = o.nativeBuildInputs ++ [ final.pkg-config ];
-          buildInputs = (o.buildInputs or [ ]) ++ [ final.zstd ];
+          postInstall =
+            builtins.replaceStrings [ "wasmtime-c-api-impl-*/out" ] [ "wasmtime-c-api-impl/*/out" ]
+              o.postInstall;
         });
       }
     )).nix-cli;

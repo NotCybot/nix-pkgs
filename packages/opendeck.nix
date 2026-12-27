@@ -1,6 +1,7 @@
 {
   lib,
   rustPlatform,
+  aws-lc,
   fetchFromGitHub,
   fetchNpmDeps,
   npmHooks,
@@ -24,13 +25,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "opendeck";
-  version = "2.14.3";
+  version = "2.14.4";
 
   src = fetchFromGitHub {
     owner = "nekename";
     repo = "OpenDeck";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yOfVDbIcfv1NOXpD7Vw4FjkNojRtWWdRM62Cr5XAFRg=";
+    hash = "sha256-qhtmeSicXxCphYY+f2ti+Sgr+cQgINJlXyV/9tAAp+8=";
   };
 
   # upstream only ships deno.lock, see scripts/opendeck-lock.sh
@@ -41,10 +42,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # build.rs builds bundled plugins with deno, starterpack below replaces that
     mkdir no-plugins
     substituteInPlace src-tauri/build.rs --replace-fail 'fs::read_dir("../plugins")?' 'fs::read_dir("../no-plugins")?'
-    # plugins linked from the read-only store are already executable
-    substituteInPlace src-tauri/src/plugins/mod.rs --replace-fail \
-      'fs::set_permissions(path.join(&code_path), fs::Permissions::from_mode(0o755))?;' \
-      'let _ = fs::set_permissions(path.join(&code_path), fs::Permissions::from_mode(0o755));'
     # and their icons resolve into the store, outside the config dir the webserver allows
     substituteInPlace src-tauri/src/plugins/webserver.rs --replace-fail \
       '.is_ok_and(|p| p.starts_with(&prefix))' \
@@ -63,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
-  cargoHash = "sha256-6noBhzE7CQli5lQoUYMuL0i4SeQHM8O9aBaYDCZ59ic=";
+  cargoHash = "sha256-y7U3YOceexRoYOCSrTnk29sm/X9PiZHGUbV/KBqxJjo=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
@@ -76,6 +73,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     dbus
     glib-networking
     libayatana-appindicator
@@ -108,7 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pname = "opendeck-starterpack";
     inherit (finalAttrs) version src;
     sourceRoot = "${finalAttrs.src.name}/plugins/com.amansprojects.starterpack.sdPlugin";
-    cargoHash = "sha256-maCwWfZzsko2t4BtwJJiIBqK4lZYuUZgz4MR7YvWAy4=";
+    cargoHash = "sha256-ljCqfIatnrKwiSFOyAVASeroZWjexP1Md5s/0Oo2hv0=";
 
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [
