@@ -24,13 +24,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "opendeck";
-  version = "2.14.3";
+  version = "2.14.4";
 
   src = fetchFromGitHub {
     owner = "nekename";
     repo = "OpenDeck";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yOfVDbIcfv1NOXpD7Vw4FjkNojRtWWdRM62Cr5XAFRg=";
+    hash = "sha256-qhtmeSicXxCphYY+f2ti+Sgr+cQgINJlXyV/9tAAp+8=";
   };
 
   # upstream only ships deno.lock, see scripts/opendeck-lock.sh
@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
-  cargoHash = "sha256-6noBhzE7CQli5lQoUYMuL0i4SeQHM8O9aBaYDCZ59ic=";
+  cargoHash = "sha256-y7U3YOceexRoYOCSrTnk29sm/X9PiZHGUbV/KBqxJjo=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
@@ -108,7 +108,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pname = "opendeck-starterpack";
     inherit (finalAttrs) version src;
     sourceRoot = "${finalAttrs.src.name}/plugins/com.amansprojects.starterpack.sdPlugin";
-    cargoHash = "sha256-maCwWfZzsko2t4BtwJJiIBqK4lZYuUZgz4MR7YvWAy4=";
+    cargoHash = "sha256-ljCqfIatnrKwiSFOyAVASeroZWjexP1Md5s/0Oo2hv0=";
 
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [
